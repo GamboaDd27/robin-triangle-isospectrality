@@ -1,6 +1,6 @@
 # The first three Robin eigenvalues do not determine a triangle
 
-[![Lean verification](https://github.com/OWNER/REPOSITORY/actions/workflows/lean-ci.yml/badge.svg?branch=main)](https://github.com/OWNER/REPOSITORY/actions/workflows/lean-ci.yml)
+[![Lean verification](https://github.com/GamboaDd27/Robin-verification-v4/actions/workflows/lean-ci.yml/badge.svg?branch=main)](https://github.com/OWNER/REPOSITORY/actions/workflows/lean-ci.yml)
 ![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0-blue)
 ![Manuscript CC BY 4.0](https://img.shields.io/badge/manuscript-CC%20BY%204.0-blue)
 
