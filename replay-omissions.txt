@@ -1,0 +1,13 @@
+Read 113 project modules, 3218 distinct declarations, no project axioms
+Kernel.replay omits 11 unsafe or partial declarations
+Robin.Poly.row._unsafe_rec unsafe=false partial=true
+Robin.Poly.block._unsafe_rec unsafe=false partial=true
+Robin.Poly.rowTerms._unsafe_rec unsafe=false partial=true
+Robin.Poly.derivRow._unsafe_rec unsafe=false partial=true
+Robin.Poly.pack._unsafe_rec unsafe=false partial=true
+Robin.Poly.derivRows._unsafe_rec unsafe=false partial=true
+Robin.Simplex.arr._unsafe_rec unsafe=false partial=true
+Robin.Poly.termsAt._unsafe_rec unsafe=false partial=true
+Robin.Poly.Region.ctorIdx._impl unsafe=true partial=false
+Robin.Poly.shape._unsafe_rec unsafe=false partial=true
+Robin.Poly.fac._unsafe_rec unsafe=false partial=true

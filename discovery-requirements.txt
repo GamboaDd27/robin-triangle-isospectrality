@@ -1,0 +1,3 @@
+# Optional generators. Neither numerical library participates in a proof check.
+numpy==2.3.5
+scipy==1.17.0

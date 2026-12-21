@@ -1,0 +1,13 @@
+Both sets of band constants passed.
+Read 8 energies, 24 arrays and 24840 integer coefficients.
+All TeX records match local/data.json.
+Triangle A mode 1 passed
+Triangle A mode 2 passed
+Triangle A mode 3 passed
+Triangle A mode 4 passed
+Triangle B mode 1 passed
+Triangle B mode 2 passed
+Triangle B mode 3 passed
+Triangle B mode 4 passed
+Error bound 23803/100000000000000 and fourth difference lower bound 241431351363/5000000000000
+All numerical appendix checks passed.

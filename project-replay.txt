@@ -1,0 +1,26 @@
+Read 113 project modules, 3218 distinct declarations, no project axioms
+Kernel.replay omits 11 unsafe or partial declarations
+Replaying against 34 direct external imports
+Replayed Robin.Poly.all136
+Replayed Robin.Simplex.injective
+Replayed Robin.Simplex.rellich
+Replayed Robin.Simplex.system
+Replayed Robin.Line.polynomial_line
+Replayed Robin.Section.all_degrees
+Replayed Robin.Simplex.positive_triangles
+Replayed Robin.Simplex.trace_bound
+Replayed Robin.Sobolev.smooth_admits
+Replayed Robin.Sobolev.equiv
+Replayed Robin.Sobolev.trace_smooth
+Replayed Robin.Sobolev.weak_derivatives
+Replayed Robin.Sobolev.nonuniqueness
+Replayed Robin.Sobolev.exists_physical
+Replayed Robin.Cartesian.agreement
+Replayed Robin.Cartesian.localized_pair
+Replayed Robin.Cartesian.nonuniqueness
+Replayed Robin.Cartesian.sobolev_agreement
+Replayed Robin.WeakModes.weak_iff
+Replayed Robin.WeakModes.exists_modes
+Replayed Robin.WeakModes.uniform
+Replayed Robin.WeakModes.weak_pair
+Project replay succeeded

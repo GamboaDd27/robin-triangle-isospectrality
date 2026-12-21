@@ -1,0 +1,312 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Checking Robin.lean
+Checking Estimates.lean
+Checking Path.lean
+Checking Endgame.lean
+'Robin.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Spectral.lean
+'Robin.from_negative_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.from_positive_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Conclusion.lean
+'Robin.all_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalPair.lean
+'Robin.LocalPair.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quadratic.lean
+'Robin.LocalPair.from_expansions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid.lean
+Checking CubeFixed.lean
+'Robin.LocalPair.fixed_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Strips.lean
+'Robin.LocalPair.one_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transport.lean
+'Robin.LocalPair.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Isolation.lean
+'Robin.LocalPair.Side.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Certificate.lean
+'Robin.LocalPair.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Variational.lean
+'Robin.LocalPair.cont_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weak.lean
+'Robin.LocalPair.Witness.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Deformation.lean
+'Robin.LocalPair.Transform.normal_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pullback.lean
+'Robin.LocalPair.Pull.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MinMax.lean
+'Robin.LocalPair.System.minmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.Partition.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RobinForms.lean
+'Robin.LocalPair.from_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.from_minmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Affine.lean
+'Robin.LocalPair.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Positive.lean
+'Robin.LocalPair.all_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Robustness.lean
+'Robin.LocalPair.exact_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.center_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.uniform_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Moments.lean
+'Robin.LocalPair.Numeric.validate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tables.lean
+'Robin.LocalPair.Numeric.checkedA1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.Numeric.checkedA2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.Numeric.checkedA3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.Numeric.checkedA4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.Numeric.checkedB1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.Numeric.checkedB2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.Numeric.checkedB3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.LocalPair.Numeric.checkedB4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Link.lean
+'Robin.LocalPair.Numeric.localized_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Packing.lean
+Checking Weights.lean
+'Robin.Poly.table_eq' does not depend on any axioms
+Checking Digits.lean
+Checking Convolution.lean
+Checking Rows.lean
+'Robin.Poly.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Beta.lean
+'Robin.Poly.monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Products.lean
+'Robin.Poly.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Derivatives.lean
+'Robin.Poly.partial_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Poly.partial_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Integrals.lean
+Checking CoeffA1.lean
+'Robin.Poly.A1.batch' does not depend on any axioms
+Checking CoeffA2.lean
+'Robin.Poly.A2.batch' does not depend on any axioms
+Checking CoeffA3.lean
+'Robin.Poly.A3.batch' does not depend on any axioms
+Checking CoeffA4.lean
+'Robin.Poly.A4.batch' does not depend on any axioms
+Checking CoeffB1.lean
+'Robin.Poly.B1.batch' does not depend on any axioms
+Checking CoeffB2.lean
+'Robin.Poly.B2.batch' does not depend on any axioms
+Checking CoeffB3.lean
+'Robin.Poly.B3.batch' does not depend on any axioms
+Checking CoeffB4.lean
+'Robin.Poly.B4.batch' does not depend on any axioms
+Checking IdentityA1.lean
+'Robin.Poly.A1.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IdentityA2.lean
+'Robin.Poly.A2.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IdentityA3.lean
+'Robin.Poly.A3.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IdentityA4.lean
+'Robin.Poly.A4.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IdentityB1.lean
+'Robin.Poly.B1.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IdentityB2.lean
+'Robin.Poly.B2.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IdentityB3.lean
+'Robin.Poly.B3.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IdentityB4.lean
+'Robin.Poly.B4.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Witnesses.lean
+'Robin.Poly.all136' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Poly.integral_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ordering.lean
+'Robin.Compact.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Compact.finite_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CompactBasis.lean
+'Robin.Compact.sorted_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CompactSystem.lean
+'Robin.Compact.ofEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClosedGraph.lean
+'Robin.Compact.fromGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Green.lean
+'Robin.Poly.green_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Poly.green_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TriangleGrad.lean
+'Robin.Tri.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Domain.lean
+'Robin.Tri.Domain.ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Tri.Domain.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Energy.lean
+'Robin.Tri.Domain.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Moving.lean
+'Robin.Tri.Domain.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WeakGreen.lean
+'Robin.Tri.Domain.green' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Wall.lean
+'Robin.Tri.Domain.wall_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bulk.lean
+'Robin.Tri.Domain.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Tri.Domain.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slope.lean
+'Robin.Tri.Domain.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Assembly.lean
+'Robin.Tri.Domain.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Tri.Domain.fitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Tri.Domain.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Simplex.lean
+'Robin.Simplex.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GraphSpace.lean
+'Robin.Simplex.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Powers.lean
+'Robin.Simplex.power_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Construct.lean
+'Robin.Simplex.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Unbounded.lean
+'Robin.Simplex.dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Multipliers.lean
+'Robin.Simplex.test_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bubbles.lean
+'Robin.Simplex.bubble_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Injective.lean
+'Robin.Simplex.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weighted.lean
+Checking Jacobi.lean
+'Robin.Simplex.radial_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Degree.lean
+'Robin.Simplex.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TailBound.lean
+'Robin.Simplex.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rellich.lean
+'Robin.Simplex.rellich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Simplex.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CenterTest.lean
+'Robin.Simplex.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CenterBands.lean
+'Robin.Simplex.positive_of_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AffineWeight.lean
+'Robin.Line.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Endpoints.lean
+'Robin.Line.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LinePolynomial.lean
+'Robin.Line.polynomial_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Statement.lean
+Robin.Simplex.fixed_positive
+  (ineq :
+    ∀ (s : Bool) (n : ℕ),
+      ∀ f ∈ Robin.Simplex.layer n,
+        161.001 * Robin.Simplex.centeredMass f ≤ Robin.Simplex.energy (Robin.LocalPair.path s 0) f) :
+  ∃ x ∈ Robin.LocalPair.Cube,
+    ∀ (α : ℝ),
+      0 < α →
+        have P := α⁻¹ • Robin.LocalPair.A x;
+        have R := α⁻¹ • Robin.LocalPair.B x;
+        Robin.Chart P ∧
+          Robin.Chart R ∧
+            P 2 = 0 ∧
+              0 < R 2 ∧
+                Robin.DifferentShapes P R ∧
+                  R 0 * R 1 < P 0 * P 1 ∧
+                    (∀ (i : Fin 3), Robin.Simplex.robin α P ↑i = Robin.Simplex.robin α R ↑i) ∧
+                      4828627e-8 * α ^ 2 < Robin.Simplex.robin α R 3 - Robin.Simplex.robin α P 3
+'Robin.Simplex.fixed_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SectionLine.lean
+Checking SliceData.lean
+Checking SliceReal.lean
+Checking BandIntegral.lean
+Checking BandVariance.lean
+Checking Shear.lean
+Checking SliceBound.lean
+Checking SliceEnergy.lean
+Checking CenterProof.lean
+'Robin.Section.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Section.all_functions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PositiveTheorem.lean
+Robin.Simplex.positive_triangles :
+  ∃ x ∈ Robin.LocalPair.Cube,
+    ∀ (α : ℝ),
+      0 < α →
+        have P := α⁻¹ • Robin.LocalPair.A x;
+        have R := α⁻¹ • Robin.LocalPair.B x;
+        Robin.Chart P ∧
+          Robin.Chart R ∧
+            P 2 = 0 ∧
+              0 < R 2 ∧
+                Robin.DifferentShapes P R ∧
+                  R 0 * R 1 < P 0 * P 1 ∧
+                    (∀ (i : Fin 3), Robin.Simplex.robin α P ↑i = Robin.Simplex.robin α R ↑i) ∧
+                      4828627e-8 * α ^ 2 < Robin.Simplex.robin α R 3 - Robin.Simplex.robin α P 3
+'Robin.Simplex.positive_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceEstimate.lean
+'Robin.Simplex.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TensorApprox.lean
+Checking JetLimit.lean
+Checking Primitives.lean
+Checking SmoothDensity.lean
+'Robin.Sobolev.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SmoothJets.lean
+'Robin.Sobolev.smooth_admits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HOne.lean
+'Robin.Sobolev.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Sobolev.trace_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RobinH1.lean
+'Robin.Sobolev.eigen_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoTriangles.lean
+Robin.Sobolev.nonuniqueness (α : ℝ) (h : 0 < α) :
+  ∃ p q,
+    Robin.Chart p ∧
+      Robin.Chart q ∧
+        Robin.Sobolev.scalene p ∧
+          Robin.Sobolev.scalene q ∧
+            Robin.Sobolev.rightAngled p ∧
+              Robin.Sobolev.acute q ∧
+                ¬Robin.Sobolev.similar p q ∧
+                  Robin.Sobolev.area q < Robin.Sobolev.area p ∧
+                    (∀ (i : Fin 3), Robin.Sobolev.eigen α p ↑i = Robin.Sobolev.eigen α q ↑i) ∧
+                      4828627e-8 * α ^ 2 < Robin.Sobolev.eigen α q 3 - Robin.Sobolev.eigen α p 3
+'Robin.Sobolev.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Sobolev.nonuniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhysicalChart.lean
+Checking PhysicalIntegral.lean
+'Robin.Sobolev.exists_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WeakInterior.lean
+'Robin.Sobolev.weak_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseFrames.lean
+'Robin.DenseFrames.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CartesianCore.lean
+Checking CartesianEquality.lean
+'Robin.Cartesian.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MainResult.lean
+Robin.Cartesian.nonuniqueness (α : ℝ) (ha : 0 < α) :
+  ∃ p q,
+    Robin.Chart p ∧
+      Robin.Chart q ∧
+        Robin.Sobolev.scalene p ∧
+          Robin.Sobolev.scalene q ∧
+            Robin.Sobolev.rightAngled p ∧
+              Robin.Sobolev.acute q ∧
+                ¬Robin.Sobolev.similar p q ∧
+                  Robin.Sobolev.area q < Robin.Sobolev.area p ∧
+                    Robin.Cartesian.eigenvalue α p 0 = Robin.Cartesian.eigenvalue α q 0 ∧
+                      Robin.Cartesian.eigenvalue α p 1 = Robin.Cartesian.eigenvalue α q 1 ∧
+                        Robin.Cartesian.eigenvalue α p 2 = Robin.Cartesian.eigenvalue α q 2 ∧
+                          4828627e-8 * α ^ 2 < Robin.Cartesian.eigenvalue α q 3 - Robin.Cartesian.eigenvalue α p 3
+'Robin.Cartesian.localized_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.Cartesian.nonuniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WeakModes.lean
+'Robin.WeakModes.exists_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.WeakModes.weak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.WeakModes.simple_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleModes.lean
+Robin.WeakModes.weak_pair :
+  ∃ x ∈ Robin.LocalPair.Cube,
+    ∀ (α : ℝ),
+      0 < α →
+        have p := α⁻¹ • Robin.LocalPair.A x;
+        have q := α⁻¹ • Robin.LocalPair.B x;
+        Robin.Chart p ∧
+          Robin.Chart q ∧
+            Robin.Sobolev.scalene p ∧
+              Robin.Sobolev.scalene q ∧
+                Robin.Sobolev.rightAngled p ∧
+                  Robin.Sobolev.acute q ∧
+                    ¬Robin.Sobolev.similar p q ∧
+                      Robin.Sobolev.area q < Robin.Sobolev.area p ∧
+                        (∀ (i : Fin 3), Robin.Cartesian.eigenvalue α p ↑i = Robin.Cartesian.eigenvalue α q ↑i) ∧
+                          4828627e-8 * α ^ 2 < Robin.Cartesian.eigenvalue α q 3 - Robin.Cartesian.eigenvalue α p 3 ∧
+                            ∀ (i : Fin 4),
+                              Robin.WeakModes.Simple α p (Robin.Cartesian.eigenvalue α p ↑i) ∧
+                                Robin.WeakModes.Simple α q (Robin.Cartesian.eigenvalue α q ↑i)
+'Robin.WeakModes.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin.WeakModes.weak_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

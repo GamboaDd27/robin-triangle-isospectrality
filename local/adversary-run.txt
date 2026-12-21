@@ -1,0 +1,9 @@
+ A1    eta ~ 1.25819205e-07   |rho-E| bound ~ 2.002e-14   slope bound ~ 1.93e-07
+ A2    eta ~ 7.86584385e-07   |rho-E| bound ~ 1.894e-13   slope bound ~ 3.299e-07
+ A3    eta ~ 2.15614509e-06   |rho-E| bound ~ 3.781e-13   slope bound ~ 1.215e-07
+ A4    eta ~ 4.04978528e-06   |rho-E| bound ~ 3.764e-13   no slope required
+ B1    eta ~ 2.44947668e-07   |rho-E| bound ~ 1.843e-14   slope bound ~ 3.224e-07
+ B2    eta ~ 1.53203043e-06   |rho-E| bound ~ 1.579e-13   slope bound ~ 4.07e-07
+ B3    eta ~ 4.2103259e-06   |rho-E| bound ~ 4.297e-13   slope bound ~ 3.947e-07
+ B4    eta ~ 8.0325154e-06   |rho-E| bound ~ 6.077e-13   no slope required
+Exact tensor quadrature and independent slope enclosures passed.

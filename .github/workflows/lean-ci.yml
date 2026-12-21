@@ -1,0 +1,51 @@
+name: Verify Robin theorem
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check arithmetic certificates
+        run: python3 -S verify_source.py
+
+      - name: Install Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: Lean
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+
+      - name: Resolve dependencies and download mathlib cache
+        working-directory: Lean
+        run: |
+          if [ ! -f lake-manifest.json ]; then
+            lake update
+          fi
+          lake exe cache get
+
+      - name: Compile and verify the Lean proof
+        working-directory: Lean
+        run: lake env sh check.sh
+
+      - name: Replay project declarations and check axioms
+        working-directory: Lean
+        run: lake env sh ../replay.sh

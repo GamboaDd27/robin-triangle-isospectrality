@@ -1,0 +1,2 @@
+PASS. The kernel rejected a +1 change to the constant numerator of A1.p.
+The other coefficients and all proposed contraction values were unchanged.
