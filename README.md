@@ -10,7 +10,7 @@ A computer-assisted result in inverse spectral geometry, with a Lean 4 formaliza
 
 - **Preprint** — [The first three Robin eigenvalues do not determine a triangle (PDF)](paper/Robin-triangles-v4.pdf)
 - **Hexagon Math** — `hexagon:2612.05669`, submitted December 21, 2026 ([Hexagon](https://hexagonmath.org/))
-- **Main Lean theorem** — [`Robin.WeakModes.weak_pair`](Lean/SimpleModes.lean)
+- **Main Lean theorem** — [`Robin.PDE.weak_pair`](Lean/PhysicalSpectrum.lean)
 - **Technical documentation** — [formalization map](FORMALIZATION.md) · [verification record](AUDIT.md)
 
 ## Mathematical result
@@ -40,13 +40,21 @@ The eigenvalues are defined variationally, with the mass inner product given by 
 
 ## Lean formalization
 
-The principal theorem is `Robin.WeakModes.weak_pair` in [Lean/SimpleModes.lean](Lean/SimpleModes.lean). It has no unproved analytic or numerical hypotheses. The theorem quantifies over all positive real Robin parameters.
+The main theorem [`Robin.PDE.weak_pair`](Lean/PhysicalSpectrum.lean) takes a real parameter and a proof of $0<\alpha$. It produces the two triangles, the eigenvalue equalities, the strict fourth gap, simplicity and two systems of weak eigenfunctions. [`Robin.PDE.localized_pair`](Lean/PhysicalSpectrum.lean) puts the perturbation **before** the quantifier over $\alpha$.
 
-The formulation uses three equivalent descriptions of the spectrum, with their agreement proved within Lean.
+**Which Sobolev space?** The domain is the full real $H^1(T)$ on the open triangle. [`represents_iff`](Lean/TriangleH1.lean) starts with three ordinary functions $f,g_x,g_y$ in $L^2(T)$ and the distributional identity
 
-1. **Physical variational eigenvalues.** The min–max values are defined directly using ambient smooth trial families, Cartesian derivatives, physical area integration and actual edge lengths.
-2. **Completed Sobolev form.** The project constructs the $H^1$-type Hilbert space as the closure of restricted smooth function-and-derivative triples. It proves the necessary trace estimates, polynomial density, injectivity of the mass map, compactness, spectral resolution and agreement of the min–max values.
-3. **Weak eigenfunctions.** The project constructs mass-orthonormal eigenmodes and proves that a real number admits a nonzero weak solution exactly when it occurs on the ordered variational list. It proves that the first four weak eigenspaces on the constructed triangles are one-dimensional.
+$$
+\int_T (e_1 g_x+e_2 g_y)\varphi
+ = -\int_T f\,\partial_e\varphi
+ \qquad (\varphi\in C_c^\infty(T),\ e\in\mathbb R^2).
+$$
+
+It proves this is equivalent to having a unique representing triple in the formal domain. [`smooth_dense`](Lean/TriangleH1.lean) proves approximation of all three components at once. The proof extends the components by zero separately and keeps every test kernel inside the triangle. No zero boundary condition is imposed.
+
+**Which equation?** [`solves_integral`](Lean/PhysicalRobin.lean) spells out the weak problem on the physical triangle. It uses all $v\in H^1(T)$ as tests and the [continuous traces](Lean/EdgeTrace.lean) in $L^2([0,1])$ on the three parametrized edges. Each boundary term carries the corresponding edge length. [`solves_smooth`](Lean/WeakEquation.lean) proves that testing against all ambient smooth restrictions gives the same equation. Compactly supported tests give $-\Delta u=\lambda u$ in distributions.
+
+**Which spectrum?** [`eigen_eq`](Lean/PhysicalRobin.lean) identifies every physical min–max value with the smooth Cartesian trial formulation. [`weak_iff`](Lean/PhysicalSpectrum.lean) shows that a nonzero weak solution exists exactly at a listed eigenvalue. [`Modes.fourier`](Lean/MassBasis.lean) gives norm-convergent expansions for all of $L^2(T)$. The energy expansion holds on $H^1(T)$.
 
 Lean indexes the first eigenvalue by zero.
 
@@ -58,41 +66,29 @@ Lean indexes the first eigenvalue by zero.
 | Sobolev completion, traces and interior distributional derivatives | [SmoothJets.lean](Lean/SmoothJets.lean), [HOne.lean](Lean/HOne.lean), [WeakInterior.lean](Lean/WeakInterior.lean) |
 | Residual estimates, uniform perturbation and exact fixed-point existence | [Quadratic.lean](Lean/Quadratic.lean), [Robustness.lean](Lean/Robustness.lean), [CubeFixed.lean](Lean/CubeFixed.lean) |
 | Agreement with physical smooth-trial eigenvalues | [CartesianCore.lean](Lean/CartesianCore.lean), [CartesianEquality.lean](Lean/CartesianEquality.lean) |
-| Weak eigenfunction completeness, nonuniqueness and simplicity | [WeakModes.lean](Lean/WeakModes.lean), [SimpleModes.lean](Lean/SimpleModes.lean) |
+| Converse Sobolev inclusion by inward smoothing | [DistributionalBridge.lean](Lean/DistributionalBridge.lean), [InteriorKernel.lean](Lean/InteriorKernel.lean), [MolliBound.lean](Lean/MolliBound.lean), [DistributionalDensity.lean](Lean/DistributionalDensity.lean) |
+| Change of variables for maximal weak derivatives | [JetChange.lean](Lean/JetChange.lean), [WeakChange.lean](Lean/WeakChange.lean), [TriangleH1.lean](Lean/TriangleH1.lean) |
+| Physical traces, weak equation and spectrum | [EdgeTrace.lean](Lean/EdgeTrace.lean), [PhysicalRobin.lean](Lean/PhysicalRobin.lean), [WeakEquation.lean](Lean/WeakEquation.lean), [PhysicalSpectrum.lean](Lean/PhysicalSpectrum.lean), [MassBasis.lean](Lean/MassBasis.lean) |
 
 ### Logical scope and limitations
 
-The project proves the full positive-parameter claim for its explicitly defined variational spectrum and the weak eigenvalue problem on the smooth-core completion.
-
-The usual converse characterization of $H^1(T)$ by all $L^2$ functions possessing $L^2$ distributional derivatives is discussed in §2.1 of the manuscript and remains outside Lean. The completed triples are proved to satisfy the interior distributional derivative identities. A separate strong unbounded-operator realization of the Robin Laplacian and corner regularity are also outside the formalization.
+The repository extends the verification described in the archived v4 manuscript. The converse in §2.1 is now formalized for the triangle charts used here. Robin boundary conditions are understood in the weak form. A separate strong operator domain, pointwise normal derivatives and corner regularity remain outside the result.
 
 The theorem does not assert that the perturbation is unique, that the triangles have equal area, or that a corresponding result holds for negative Robin parameters. The numerical search proposes the finite certificate data. The mathematical proof checks those data and establishes the existence of an exact pair without trusting the floating-point search.
 
 ## Verification status
 
-The archived release records the following checks.
+The [workflow](.github/workflows/lean-ci.yml) runs the exact numerical checker and compares the 125 Lean proof files with the Lake roots and sequential build list. It recompiles them with warnings treated as errors, checks the [explicit theorem statements](CheckPhysical.lean), audits transitive axiom dependencies for 25 declarations and runs the project kernel replay. The allowed foundational axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-| Check | Recorded result |
-| --- | --- |
-| Lean compilation with warnings treated as errors | 113 proof modules passed |
-| Main theorem axiom dependencies | `propext`, `Classical.choice`, `Quot.sound` |
-| Project kernel replay | 3,218 distinct declarations read, zero project axioms, 22 named results confirmed |
-| Replay against project imports | 34 direct external imports |
-| Replay omissions | 11 generated implementation helpers, no theorems omitted |
-| Additional `leanchecker` checks | 10 selected modules passed |
-| Exact arithmetic verification from the LaTeX source | All eight witnesses passed |
-
-Recorded transcripts: [Lean compilation and theorem types](lean-run.txt), [project replay](project-replay.txt), [replay omissions](replay-omissions.txt), [module checker](leanchecker.txt) and [numerical source verification](source-run.txt).
-
-The CI badge above reports the status of the GitHub Actions workflow on the main branch. The workflow checks the numerical appendix, installs the pinned dependencies, recompiles the Lean proof and runs the additional replay. A green badge therefore represents successful completion of those steps in CI. The archived runs used locally available dependencies. GitHub Actions tests the installation and verification on a fresh hosted runner.
+The badge above follows GitHub Actions on `main`. Check the run for the exact commit you are citing. [AUDIT.md](AUDIT.md) distinguishes local checks of the extension from the archived 113-module verification record.
 
 All Lean checks rely on the Lean kernel, its ordinary foundational axioms, and imported Mathlib declarations. The replay uses the same kernel and does not independently re-verify Mathlib. Successful formal verification does not independently establish priority, peer review, or correspondence between every sentence in the manuscript and a formal theorem.
 
 ## Reproduce the proof
 
-Requirements: Elan, Git, a POSIX shell, a 64-bit machine and access to the Lean and Mathlib dependencies. Both are pinned to **v4.37.0**.
+Use Elan, Git, a POSIX shell and a 64-bit machine. Lean and Mathlib are pinned to **v4.37.0**.
 
-From the repository root:
+Run these commands from the repository root.
 
 ```sh
 cd Lean
@@ -106,7 +102,7 @@ lake env sh ../replay.sh
 
 The check script compiles in dependency order, uses a larger stack, treats warnings as errors and stops at the first failed module. The eight coefficient modules perform substantial exact integer calculations. Run the checks sequentially.
 
-The expected final theorem is printed along with its axiom dependencies. The replay should finish with `Project replay succeeded`. For a full proof map and detailed audit, see [FORMALIZATION.md](FORMALIZATION.md) and [AUDIT.md](AUDIT.md).
+The build prints the type and axiom dependencies of `Robin.PDE.weak_pair`. Look for `Project replay succeeded` followed by the selected module checks. For a full proof map and detailed audit, see [FORMALIZATION.md](FORMALIZATION.md) and [AUDIT.md](AUDIT.md).
 
 ### Reproduce the exact numerical checks
 
@@ -118,7 +114,7 @@ python3 -S verify_source.py
 
 The script reads 24 polynomial arrays containing 24,840 integer coefficients directly from the manuscript source, checks them against the JSON data and verifies the residual, Rayleigh quotient, slope, band, inverse, separation and fixed-point bounds using exact arithmetic. Python is not part of the Lean proof-checking process.
 
-For independent arithmetic implementations and certificate regeneration:
+The optional independent checks and certificate regeneration use the following commands.
 
 ```sh
 python3 -m venv .venv
@@ -143,7 +139,8 @@ The optional discovery scripts (`local/search.py` and `local/discover.py`) use f
 | `paper/` | Preprint PDF, LaTeX source and figure |
 | `local/` | Exact certificate data, generation and alternative verification scripts |
 | `verify_source.py` | Standalone exact arithmetic checker |
-| `replay.sh` | Additional project replay, including the axiom inspection |
+| `CheckPhysical.lean` | Regression tests for theorem types, definitions and transitive axiom dependencies |
+| `replay.sh` | Statement checks, omission audit, kernel replay and selected module checks |
 | `FORMALIZATION.md` | Paper-to-code map and formal statements |
 | `AUDIT.md` | Verification history and review guide |
 | `SHA256SUMS` | Integrity manifest for the original verification archive |

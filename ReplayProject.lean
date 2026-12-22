@@ -8,8 +8,8 @@ open Lean
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let mods := args.map String.toName
-  unless mods.length == 113 && mods.eraseDups.length == 113 do
-    throw (IO.userError "Expected the 113 distinct project modules")
+  unless mods.length == 125 && mods.eraseDups.length == 125 do
+    throw (IO.userError "Expected the 125 distinct project modules")
   let mut deps : Array Import := #[]
   let mut decls : Std.HashMap Name ConstantInfo := {}
   let mut skipped := 0
@@ -43,7 +43,16 @@ def main (args : List String) : IO Unit := do
       `Robin.Sobolev.nonuniqueness, `Robin.Sobolev.exists_physical, `Robin.Cartesian.agreement,
       `Robin.Cartesian.localized_pair, `Robin.Cartesian.nonuniqueness,
       `Robin.Cartesian.sobolev_agreement, `Robin.WeakModes.weak_iff, `Robin.WeakModes.exists_modes,
-      `Robin.WeakModes.uniform, `Robin.WeakModes.weak_pair] do
+      `Robin.WeakModes.uniform, `Robin.WeakModes.weak_pair,
+      `Robin.Sobolev.Molli.gradient, `Robin.Sobolev.Molli.bound, `Robin.Sobolev.Molli.approx,
+      `Robin.Sobolev.mem_iff_distributionalJet, `Robin.PDE.triangle_eq, `Robin.PDE.jet_iff,
+      `Robin.PDE.represents_iff, `Robin.PDE.chart_iff, `Robin.PDE.transfer,
+      `Robin.PDE.unique_derivatives, `Robin.PDE.physical_smooth, `Robin.PDE.smooth_dense,
+      `Robin.PDE.smooth_derivatives, `Robin.PDE.edge_smooth, `Robin.PDE.solves_integral,
+      `Robin.PDE.solves_smooth, `Robin.PDE.interior_equation, `Robin.PDE.eigen_eq,
+      `Robin.PDE.weak_iff, `Robin.PDE.exists_modes, `Robin.PDE.value_dense,
+      `Robin.PDE.Modes.basis_apply, `Robin.PDE.Modes.fourier, `Robin.PDE.localized_pair,
+      `Robin.PDE.weak_pair] do
     unless decls.contains name && (result.find? name).isSome do
       throw (IO.userError s!"Missing {name}")
     IO.println s!"Replayed {name}"

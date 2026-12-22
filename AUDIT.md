@@ -1,8 +1,30 @@
 # Verification record and review guide
 
-This record describes checks performed during preparation of the article. The alternative computations use the same input data. They do not constitute outside peer review.
+## Weak PDE extension
 
-## Proof audit
+The archived manuscript and the original transcripts describe the v4 proof. The extension adds 12 proof modules to the 113 modules from [633e72b](https://github.com/GamboaDd27/robin-triangle-isospectrality/commit/633e72b28e2f55cd4f2297d77fd301f651850c25). It leaves the manuscript, original proof modules and certificate data unchanged.
+
+| Local check | Result | Evidence |
+| --- | --- | --- |
+| Sequential build with warnings as errors | 125 project modules | [Build](weak-pde-build.txt) |
+| Explicit theorem statements and transitive dependency checks | 25 declarations audited, only `propext`, `Classical.choice` and `Quot.sound` allowed | [Checks](CheckPhysical.lean) |
+| Kernel replay against 40 direct external imports | 3,558 declarations read, zero project axioms, 47 named results confirmed | [Replay](weak-pde-replay.txt) |
+| Omissions and additional module checks | Same 11 compiler helpers as v4, 15 modules checked with `leanchecker` | [Replay](weak-pde-replay.txt) |
+| Exact numerical appendix | All eight witnesses passed again | [Arithmetic](source-run.txt) |
+
+The local checks used Lean 4.37.0 and existing Mathlib dependencies. GitHub Actions runs the dependency installation, build and replay on a hosted runner. The local transcripts are evidence for this revision only. The status of a subsequent push is available in [Actions](https://github.com/GamboaDd27/robin-triangle-isospectrality/actions/workflows/lean-ci.yml).
+
+### How to audit the claim
+
+1. Read the ordinary-function equivalence and the explicit physical integrals in [CheckPhysical.lean](CheckPhysical.lean). The same file checks the area against Lebesgue measure and the three squared edge speeds against their Cartesian derivatives. Compare the quantifiers in `localized_pair` and `weak_pair`. These tests elaborate against the proved declarations and are outside the proof library.
+2. Follow the [proof map](FORMALIZATION.md) from the smoothing estimates to the full physical domain. The main pair theorem and the identification of that domain are checked separately. An axiom report alone cannot tell whether a definition matches the intended mathematics.
+3. Run the commands in [README.md](README.md). The replay script fails on missing statements, unexpected axiom dependencies in the audited declarations, new project axioms, or changes to the list of skipped helpers. It replays all eligible project declarations against their external dependencies using Lean's own kernel.
+
+Two local negative controls exercised the new checks. Raising the requested fourth gap to `0.04828628` in a temporary statement failed type checking. Adding a temporary axiom to the dependency audit produced the expected rejection. Neither change is part of the proof sources.
+
+## Archived v4 proof audit
+
+The remaining sections describe the original checks during preparation of the article. The alternative computations use the same input data. They do not constitute outside peer review. The file `SHA256SUMS` belongs to that original archive.
 
 | Check | Recorded outcome | Evidence |
 | --- | --- | --- |
@@ -27,7 +49,7 @@ lake env python3 ../mutation_test.py
 
 This makes a temporary copy of CoeffA1.lean. It changes the constant numerator of p from 3214488931782080123563828049072 to 3214488931782080123563828049073. It requires a particular decision-procedure rejection, so a missing dependency or unrelated compiler error fails the test. Formatting the diagnostic for the intentionally false statement can consume several GiB. Run it separately from other large computations.
 
-## What replay establishes
+## What the archived replay establishes
 
 After loading external imports, ReplayProject.lean verifies that none of the project modules belongs to that environment. It rejects added project axioms, passes the collected declarations to the Lean kernel replay facility and checks the named conclusions in the resulting environment. ListOmissions.lean inventories the declarations skipped by the replay facility. Ten are generated partial recursion implementations ending in `._unsafe_rec`. The other is the generated constructor-index helper `Robin.Poly.Region.ctorIdx._impl`. Logical definitions and theorem proofs are checked without these implementation helpers. A second tool, leanchecker, replays ten modules against their imports.
 

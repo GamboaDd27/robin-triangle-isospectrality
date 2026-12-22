@@ -23,6 +23,20 @@ jobs:
       - name: Check arithmetic certificates
         run: python3 -S verify_source.py
 
+      - name: Check Lean module coverage
+        working-directory: Lean
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, tomllib
+          roots = tomllib.loads(pathlib.Path("lakefile.toml").read_text())["lean_lib"][0]["roots"]
+          script = pathlib.Path("check.sh").read_text()
+          order = re.search(r"^for stem in (.*); do$", script, re.M).group(1).split()
+          sources = sorted(p.stem for p in pathlib.Path(".").glob("*.lean"))
+          if roots != order or sorted(order) != sources or len(order) != 125:
+              raise SystemExit("Proof sources, Lake roots and check.sh disagree")
+          print(f"All {len(order)} proof modules are covered.")
+          PY
+
       - name: Install Lean toolchain
         uses: leanprover/lean-action@v1
         with:
@@ -46,6 +60,6 @@ jobs:
         working-directory: Lean
         run: lake env sh check.sh
 
-      - name: Replay project declarations and check axioms
+      - name: Check weak PDE statements, audit axioms and replay the project
         working-directory: Lean
         run: lake env sh ../replay.sh
