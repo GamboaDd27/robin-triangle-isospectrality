@@ -2,7 +2,7 @@
 
 ## Weak PDE extension
 
-The archived manuscript and the original transcripts describe the v4 proof. The extension adds 12 proof modules to the 113 modules from [633e72b](https://github.com/GamboaDd27/robin-triangle-isospectrality/commit/633e72b28e2f55cd4f2297d77fd301f651850c25). It leaves the manuscript, original proof modules and certificate data unchanged.
+The internal archive label v4 refers to the proof accompanying the first Hexagon submission. The extension adds 12 proof modules to the 113 modules from [633e72b](https://github.com/GamboaDd27/robin-triangle-isospectrality/commit/633e72b28e2f55cd4f2297d77fd301f651850c25). Version 2 revises the manuscript while retaining the original 113 proof modules and all certificate data. The local replay and exact arithmetic checks were repeated during preparation of this version. Their outputs matched the transcripts below.
 
 | Local check | Result | Evidence |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Two local negative controls exercised the new checks. Raising the requested four
 
 ## Archived v4 proof audit
 
-The remaining sections describe the original checks during preparation of the article. The alternative computations use the same input data. They do not constitute outside peer review. The file `SHA256SUMS` belongs to that original archive.
+The remaining sections describe the original checks during preparation of the article. The alternative computations use the same input data. They do not constitute outside peer review. This bundle retains the original transcripts and provides a new `SHA256SUMS` manifest covering the v2 files.
 
 | Check | Recorded outcome | Evidence |
 | --- | --- | --- |

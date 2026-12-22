@@ -8,8 +8,8 @@
 
 A computer-assisted result in inverse spectral geometry, with a Lean 4 formalization of the positive-parameter Robin nonuniqueness theorem.
 
-- **Preprint** — [The first three Robin eigenvalues do not determine a triangle (PDF)](paper/Robin-triangles-v4.pdf)
-- **Hexagon Math** — `hexagon:2612.05669`, submitted December 21, 2026 ([Hexagon](https://hexagonmath.org/))
+- **Preprint** — [The first three Robin eigenvalues do not determine a triangle (PDF)](paper/Robin-Hexagon-v2.pdf)
+- **Hexagon Math** — `hexagon:2612.05669`, version 2 manuscript prepared 22 December 2026 ([Hexagon](https://hexagonmath.org/))
 - **Main Lean theorem** — [`Robin.PDE.weak_pair`](Lean/PhysicalSpectrum.lean)
 - **Technical documentation** — [formalization map](FORMALIZATION.md) · [verification record](AUDIT.md)
 
@@ -72,7 +72,7 @@ Lean indexes the first eigenvalue by zero.
 
 ### Logical scope and limitations
 
-The repository extends the verification described in the archived v4 manuscript. The converse in §2.1 is now formalized for the triangle charts used here. Robin boundary conditions are understood in the weak form. A separate strong operator domain, pointwise normal derivatives and corner regularity remain outside the result.
+Version 2 explains the identification of the full distributional domain in §2.1 and the formal weak PDE result in §8. Robin boundary conditions are understood in the weak form. A separate strong operator domain, pointwise normal derivatives and corner regularity remain outside the result.
 
 The theorem does not assert that the perturbation is unique, that the triangles have equal area, or that a corresponding result holds for negative Robin parameters. The numerical search proposes the finite certificate data. The mathematical proof checks those data and establishes the existence of an exact pair without trusting the floating-point search.
 
@@ -143,7 +143,21 @@ The optional discovery scripts (`local/search.py` and `local/discover.py`) use f
 | `replay.sh` | Statement checks, omission audit, kernel replay and selected module checks |
 | `FORMALIZATION.md` | Paper-to-code map and formal statements |
 | `AUDIT.md` | Verification history and review guide |
-| `SHA256SUMS` | Integrity manifest for the original verification archive |
+| `SHA256SUMS` | Integrity manifest for this v2 verification bundle |
+| `LEAN-SHA256SUMS` | Manifest of the 125 proof modules identified in §8.3 |
+
+## Verify the v2 bundle
+
+Run these commands at the extracted project root before building.
+
+```sh
+export LC_ALL=C
+sha256sum -c SHA256SUMS
+sha256sum Lean/*.lean | cmp - LEAN-SHA256SUMS
+sha256sum LEAN-SHA256SUMS
+```
+
+The final digest is `55e50fc13c482bfb1e0aec3e120b83902e397eaf16396f089c9ed3985975535d`. On macOS use `shasum -a 256` in place of `sha256sum`.
 
 ## Citation
 

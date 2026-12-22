@@ -39,14 +39,14 @@
 \medskip
 {\large David Fernando Gamboa Salazar\par}
 \smallskip
-21 December 2026
+Version 2 \enspace$\cdot$\enspace 22 December 2026
 \end{center}
 \begin{abstract}
-For every fixed positive Robin parameter, there exist a right scalene triangle and an acute scalene triangle with identical first three eigenvalues. Their first four eigenvalues are simple. Their areas differ, and their fourth eigenvalues differ by more than $0.04828627$ times the square of the parameter. We locate the pair in a three-dimensional cube of radius $10^{-8}$ at unit parameter. A weighted Poincar\'e inequality on four horizontal bands excludes missing low modes. Polynomial flux certificates then give quadratic control of the eigenvalue errors, sufficient for a fixed point argument. A Lean 4 proof establishes the result for the variational Robin spectrum, including the exact polynomial integrations.
+For every $\alpha>0$, there exist a right scalene triangle and an acute scalene triangle with the same first three Robin eigenvalues. Their areas differ, their first four eigenvalues are simple, and their fourth eigenvalues differ by more than $0.04828627\,\alpha^2$. One perturbation in a cube of radius $10^{-8}$ at unit parameter gives the pair for every $\alpha$ by dilation. A four-band Poincar\'e inequality bounds the fifth eigenvalue from below. Polynomial flux certificates give the quadratic error bounds needed for a fixed point argument. We formalize the proof in Lean 4 for the weak Robin problem on the full distributional space $H^1(T)$, including the trace construction and completeness of the eigenfunctions in $L^2(T)$.
 \end{abstract}
 \noindent{\small\textit{2020 Mathematics Subject Classification.} Primary 35P05. Secondary 35R30, 35P15.}
 \section{The inverse problem}\label{intro}
-Let $\lambda_j(T,\alpha)$ be the eigenvalues of $-\Delta$ on an open Euclidean triangle with $\partial_n u+\alpha u=0$ on all three sides, ordered increasingly from $j=1$ and counted with multiplicity. Here $n$ points outwards. We ask whether the first three eigenvalues determine $T$ up to congruence when $\alpha>0$ is known. The size of $T$ is among the unknowns.
+Let $\lambda_j(T,\alpha)$ be the eigenvalues of $-\Delta$ on an open Euclidean triangle with $\partial_n u+\alpha u=0$ on all three sides, ordered increasingly from $j=1$ and counted with multiplicity. We use the outward normal and the weak formulation in Section~\ref{var}. We ask whether the first three eigenvalues determine $T$ up to congruence when $\alpha>0$ is known. The size of $T$ is among the unknowns.
 
 Write $T(U,V,W)$ for the triangle with vertices $(0,0),(U,0),(W,V)$. Set $r=10^{-8}$, $C=[-r,r]^3$ and
 \begin{align*}
@@ -89,7 +89,7 @@ Each center admits four approximate modes. An accurate residual places some eige
 The decisive gain comes from estimating the error in a Rayleigh quotient by the \emph{square} of the dual residual once the index is known. The first three quotients of fixed, transported polynomials admit an explicit linear approximation. The error is small enough that the image of a continuous correction map stays inside $C$. No differentiability of an ordered eigenvalue at a possible crossing is required. Section~\ref{fixed} completes the argument. Sections~\ref{arithmetic} and~\ref{formal} give the certificate specification and the precise scope of verification.
 
 \section{The variational spectrum}\label{var}
-For real $u$, let
+On an open triangle $T$, let $H^1(T)$ consist of the real $L^2(T)$ functions whose two distributional first derivatives belong to $L^2(T)$. With boundary values interpreted as traces, set
 \[
  M_T(u)=\int_T u^2,\qquad Q_{T,\alpha}(u)=\int_T|\nabla u|^2+
                    \alpha\int_{\partial T}u^2\dd s .
@@ -100,7 +100,7 @@ We use the same symbols for polarized forms. The variational equation is $Q_{T,\
  \inf_{\substack{S\subset H^1(T)\\\dim S=j}}\ \max_{0\ne u\in S}
                     \frac{Q_{T,\alpha}(u)}{M_T(u)}.
 \end{equation}
-Here $S$ ranges over linear subspaces. We explain both the form domain and a characterization involving only ambient smooth functions. The latter is the statement checked in the final Lean module.
+Here $S$ ranges over linear subspaces. We identify this domain with the completion used for the certificates and show how to recover the same eigenvalues from ambient smooth trials.
 
 \sub{The fixed reference triangle}
 Put $\Delta=\{(s,t):s,t>0,\ s+t<1\}$, $J=\left(\begin{smallmatrix}U&W\\0&V\end{smallmatrix}\right)$ and $D=UV$, with $U,V>0$. Write $f=u\circ J$. Dividing both physical forms by $D$ gives
@@ -111,31 +111,50 @@ Put $\Delta=\{(s,t):s,t>0,\ s+t<1\}$, $J=\left(\begin{smallmatrix}U&W\\0&V\end{s
 \end{equation}
 In order, the edge parametrizations are $(s,0),(s,1-s),(0,s)$ and the outward conormals are $(0,-1),(1,1),(-1,0)$. The speed of the image of edge $e$ is $D|J^{-T}\nu_e|$. Thus the diagonal already includes its length factor.
 
-We take $H^1(\Delta)$ as the completion of restrictions of $C^\infty(\R^2)$ in the norm of the triple $(f,f_s,f_t)$ in $L^2(\Delta)^3$. We also use the graph space $\mathcal G$, the closure of the tuples
+Let $\mathcal H$ be the closure in $L^2(\Delta)^3$ of the triples $(f,f_s,f_t)$ obtained by restricting ambient smooth functions. Let $\mathcal G$ be the closure of the polynomial tuples
 \[
-            (f,f_s,f_t,f_0,f_1,f_2),\qquad f\in\R[s,t],
+ (f,f_s,f_t,f_0,f_1,f_2),\qquad f\in\R[s,t],
 \]
-in $L^2(\Delta)^3\times L^2(0,1)^3$. All graph norms below use the sum of squared component norms under a square root. The boundary components in this closure must be determined by the interior data.
+in $L^2(\Delta)^3\times L^2(0,1)^3$. We use the Hilbert sum norm. The maximum of the component norms gives the same topology.
 
 \begin{lemma}\label{density}
-Projection onto the first three components identifies $\mathcal G$ continuously and with continuous inverse with $H^1(\Delta)$. The remaining projections extend the three ordinary restrictions on smooth functions.
+Projection onto the first three entries gives a continuous linear isomorphism from $\mathcal G$ onto the graph of the distributional gradient in $L^2(\Delta)^3$. The last three entries are the continuous extensions of edge restriction on smooth functions.
 \end{lemma}
 \begin{proof}
 The vector field $b=(3s-1,3t-1)$ has dot product one with each conormal along the corresponding edge. Integrating $\operatorname{div}(bf^2)$ and using $|b_i|\le 2$ gives
 \begin{equation}\label{trace}
  \sum_e\norm{f_e}_2^2\le14\norm f_2^2+4\norm{f_s}_2^2+4\norm{f_t}_2^2.
 \end{equation}
-For instance each cross term is bounded using $4|f||f_s|\le 2f^2+2f_s^2$, and the displayed estimate allows slack. The projection is therefore injective with closed range.
+For example, $4|f||f_s|\le 2f^2+2f_s^2$ bounds one cross term. Applying \eqref{trace} to differences proves that the projection is injective with closed range in $\mathcal H$.
 
-For an ambient smooth $f$, use the identity
+For an ambient smooth $f$, write
 \begin{align*}
  f(s,t)=f(0,0)&+\int_0^s f_s(x,0)\dd x+\int_0^t f_t(0,y)\dd y\\
  &+\int_0^s\int_0^t f_{st}(x,y)\dd y\dd x .
 \end{align*}
-Approximate the first two integrands by univariate polynomials and the last by bivariate polynomials, uniformly on the unit intervals and square, by Stone--Weierstrass. Integrating these polynomials produces a polynomial in $s,t$. Errors at most $\epsilon$ in each integrand bound the resulting function error by $3\epsilon$ and each first derivative error by $2\epsilon$. This gives convergence of all six components simultaneously and proves surjectivity.
+Approximate the first two integrands by univariate polynomials and the last by bivariate polynomials, uniformly on the unit intervals and square, by Stone--Weierstrass. Integrating gives a polynomial in $s,t$. Errors at most $\epsilon$ in the integrands give errors at most $3\epsilon$ in the function and $2\epsilon$ in each first derivative. All six components converge, so the range is $\mathcal H$ and the last three projections agree with smooth restriction.
+
+Testing against $\varphi\in C_c^\infty(\Delta)$ and passing to the limit shows that every triple in $\mathcal H$ satisfies the weak derivative identities. For the converse, let $f,g_1,g_2\in L^2(\Delta)$ with $\partial_i f=g_i$ in distributions. Extend the three functions by zero \emph{separately}, writing a tilde for each extension. We never differentiate the zero extension across the boundary.
+
+For $\epsilon=1/(n+2)$, $n\ge0$, put $a=1-\epsilon$, $c=(1/3,1/3)$ and $b_\epsilon(z)=az+\epsilon c$. Choose a nonnegative smooth kernel $K_\epsilon$ of integral one supported in the closed sup-norm ball of radius $\epsilon/8$ about zero. For $h\in L^2(\R^2)$ set
+\[
+ S_\epsilon h(z)=\int_{\R^2}h(y)K_\epsilon(b_\epsilon(z)-y)\dd y .
+\]
+For $z\in\overline\Delta$, both coordinates of $b_\epsilon(z)$ and their deficit from unit sum are at least $\epsilon/3$. Moving by $\epsilon/8$ in each coordinate decreases the deficit by at most $\epsilon/4$. Thus the kernel as a function of $y$ is an admissible interior test. Differentiating the smooth convolution and using the two weak identities gives
+\[
+ \partial_i S_\epsilon\widetilde f(z)=aS_\epsilon\widetilde g_i(z)
+ \qquad (z\in\Delta,\ i=1,2).
+\]
+Jensen's inequality and the substitution $w=b_\epsilon(z)$ give
+\[
+ \|S_\epsilon h\|_{L^2(\Delta)}^2
+ \le a^{-2}\int_{\R^2}(|h|^2*K_\epsilon)(w)\dd w
+ = a^{-2}\|h\|_{L^2(\R^2)}^2 .
+\]
+Since $a\ge1/2$, the norms of the restriction operators are at most two. For continuous compactly supported $h$, uniform continuity gives $S_\epsilon h\to h$ uniformly on $\overline\Delta$. Density and the uniform bound give convergence in $L^2(\Delta)$ for every $h\in L^2(\R^2)$. Applying this to all three extensions and using $a\to1$ proves convergence of the smooth triples to $(f,g_1,g_2)$.
 \end{proof}
 
-For comparison, this completion also gives the usual space defined by square-integrable distributional derivatives. One direction follows by testing the approximating triples against compactly supported smooth functions. For the converse take an interior point $c$ and replace $f(x)$ by $f(c+(1-\epsilon)(x-c))$. This defines a weakly differentiable function on the larger triangle $c+(1-\epsilon)^{-1}(\Delta-c)$, with derivatives given by the same substitution and a factor $1-\epsilon$, by change of variables in the test identities. Zero-extend the original function and each derivative separately as $L^2$ functions. Continuity of translations and dilations in $L^2(\R^2)$ implies convergence of the restricted triples. For fixed $\epsilon$, multiply on the larger triangle by a smooth cutoff equal to one near $\overline\Delta$, extend by zero and convolve with a smooth approximate identity. The resulting ambient smooth functions converge in $H^1$ on $\Delta$. A diagonal choice proves the assertion. This comparison specifies the usual PDE interpretation of the completion.
+The same identification holds on $T=J\Delta$. In the weak derivative identities, changing variables and composing the tests with $J^{-1}$ gives $\nabla(u\circ J)=J^T(\nabla u)\circ J$. The inverse substitution proves the converse. The pullback and its inverse are bounded on the two graphs. Smooth density therefore transports the three traces to $T$, where integration along each side uses its physical speed in \eqref{forms}.
 
 \sub{Compactness by polynomial degree}\label{compactness}
 The interior value determines the tuple. In fact the weak derivative identities give both derivative components uniquely, and \eqref{trace} then determines the traces. There is also a direct argument on $\mathcal G$. If the value vanishes and $a,b$ are the remaining interior components, integration by parts gives, for all polynomials $p$,
@@ -166,6 +185,12 @@ For fixed $J$ and $\alpha>0$, $q_\alpha+4M$ defines a squared Hilbert norm equiv
  M(f)=\sum_j z_j^2,\qquad q_\alpha(f)=\sum_j\lambda_j z_j^2 .
 \end{equation}
 This proves \eqref{minmax} by taking the span of the first $j$ modes and, in any $j$-dimensional space, a nonzero vector mass-orthogonal to the first $j-1$ modes.
+
+The modes are complete in $L^2(\Delta)$. Indeed the scalar smoothing estimate in Lemma~\ref{density} gives density of $H^1(\Delta)$ in $L^2(\Delta)$. If $g\in L^2(\Delta)$ is orthogonal to every mode, take $f_n\in H^1(\Delta)$ tending to $g$ in $L^2$. By \eqref{expansion} and Bessel's inequality,
+\[
+ \norm{f_n}_2^2=\sum_j |M(f_n-g,\phi_j)|^2\le\norm{f_n-g}_2^2.
+\]
+Hence $g=0$. The map $u\mapsto\sqrt D\,(u\circ J)$ is unitary on the mass spaces, so the physical modes are complete as well.
 
 This list also exhausts the weak eigenvalues. If $u$ solves the weak equation at $\lambda$, symmetry gives $(\lambda_j-\lambda)M(u,\phi_j)=0$ for every $j$. By \eqref{expansion} at least one coefficient is nonzero when $u\ne0$. If $\lambda_i$ occurs at a single index, apply the same expansion to $u-M(u,\phi_i)\phi_i$ to see that its mass is zero. Injectivity then gives $u=M(u,\phi_i)\phi_i$. This proves simplicity in the weak sense.
 
@@ -444,30 +469,43 @@ Encode a numerator polynomial with $s^it^j$ at digit $i+89j$ in base $B=2^{1024}
 The antiderivative check in the accompanying archive recomputes all $136$ fields independently of the packed products. A second check uses tensor quadrature with rational weights. As a sensitivity test, changing the first constant numerator by one while keeping the claimed contractions fixed causes kernel rejection.
 
 \section{Formal statement and verification}\label{formal}
-The development uses Lean 4.37.0 and mathlib v4.37.0. The main theorem, including simplicity, is
-\begin{center}
-\texttt{Robin.WeakModes.weak\_pair} \quad in \quad \texttt{SimpleModes.lean}.
-\end{center}
-It quantifies over a single perturbation before the boundary parameter. In \texttt{MainResult.lean} the corollary \texttt{nonuniqueness} in the Cartesian namespace takes a real parameter and a proof of positivity. Nonsimilarity excludes every permutation of the squared side lengths followed by multiplication by a common positive scalar. The first eigenvalue has index zero in Lean.
+We use Lean 4.37.0 with mathlib v4.37.0. The file \texttt{PhysicalSpectrum.lean} gives two formulations. The theorem \texttt{Robin.PDE.localized\_pair} preserves the quantifier order of Theorem~\ref{main}. A single perturbation in $C$ works for all $\alpha>0$. For a given positive parameter, \texttt{Robin.PDE.weak\_pair} gives the geometric and spectral conclusions together with systems of weak eigenfunctions on both triangles.
 
-\sub{What the definitions measure}
-The definition \texttt{Robin.Cartesian.eigenvalue} is the infimum of the levels in Proposition~\ref{smooth}. Its mass and energy use iterated Cartesian integrals. For a physical integrand $F$ the area integral is
+The first eigenvalue has index zero in Lean. Simplicity includes a mass-unit solution and the assertion that every solution at that eigenvalue is a scalar multiple of it.
+
+\sub{The domain and the equation}
+The ambient $L^2$ representation stores the value and two derivatives as separate functions vanishing almost everywhere off $T$. In the namespace \texttt{Robin.PDE}, the theorem \texttt{represents\_iff} in \texttt{TriangleH1.lean} starts with ordinary functions $u,g_1,g_2$ measured only on $T$. The conditions that all three belong to $L^2(T)$ and that
 \[
- \int_0^V\int_{Wy/V}^{Wy/V+U(1-y/V)}F(x,y)\dd x\dd y .
+ \int_T (e_1g_1+e_2g_2)\varphi=-\int_T u\,\partial_e\varphi
+ \qquad(e\in\R^2,\ \varphi\in C_c^\infty(T))
 \]
-The derivative terms use the two coordinate derivatives of the actual smooth functions, and the boundary integral uses all three parametrizations with their physical speeds. The theorem \texttt{Robin.Cartesian.sobolev\_agreement} identifies these values with the min--max definition on the completion, which uses mass-orthonormal frames. The conclusion is also available directly as \texttt{Robin.Sobolev.nonuniqueness}.
+are equivalent to the existence of a unique representing triple in the formal domain. Its value alone determines both derivatives. On $\Delta$, the corresponding identification with the completion is \texttt{Robin.Sobolev.mem\_iff\_distributionalJet}. Its proof constructs the inward smoothing of Lemma~\ref{density}.
 
-In \texttt{WeakModes.lean}, the bilinear form on completed functions uses both physical derivative components after pullback and the continuous traces, with the factors of \eqref{forms}. The theorem \texttt{weak\_iff} identifies the list with the entire weak point spectrum. The mass-orthonormal modes, Parseval identity and energy expansion are provided by \texttt{exists\_modes}. For each of the first four indices the simplicity assertion supplies a mass-unit solution and proves that every solution at this eigenvalue is a scalar multiple of it. The theorem \texttt{Robin.WeakModes.uniform} holds throughout both boxes. It proves the windows of Section~\ref{fixed} after rescaling and the lower bound $161\alpha^2$ from the fifth index onwards.
+The theorem \texttt{smooth\_dense} transports the approximation to the physical triangle. In \texttt{EdgeTrace.lean} the map extending an interval function constantly in a second unit coordinate is an isometry with closed range. The encoded traces of smooth functions lie in this range, hence so do the limits. Inverting the isometry gives continuous traces in $L^2([0,1])$. The theorem \texttt{edge\_smooth} identifies their values on smooth inputs.
 
-The proof includes construction of the trace, approximation by polynomial tuples, the interior weak derivative identities, compactness, the spectral expansion, and the passage between the two definitions. The converse comparison with a space defined initially by \emph{all} distributionally differentiable $L^2$ functions with $L^2$ derivatives is given in Section~\ref{var} as a conventional density argument. That converse and a separate realization as an unbounded operator with a strong boundary condition are outside the Lean statement.
+With $\gamma_e$ the three physical edge parametrizations and $\ell_e$ their speeds, \texttt{solves\_integral} in \texttt{PhysicalRobin.lean} gives precisely
+\[
+ \int_T \nabla u\cdot\nabla v
+ +\alpha\sum_{e=0}^2 \ell_e\int_0^1
+  (\operatorname{Tr}_e u)(s)(\operatorname{Tr}_e v)(s)\dd s
+ =\lambda\int_T uv
+ \quad\text{for all }v\in H^1(T).
+\]
+Here $\operatorname{Tr}_e u=u\circ\gamma_e$ on smooth data. The theorem \texttt{solves\_smooth} proves equivalence to testing with all ambient smooth functions. Restricting to compactly supported interior tests gives $-\Delta u=\lambda u$ in distributions by \texttt{interior\_equation}. The boundary condition is understood in the weak sense. We make no assertion about pointwise normal derivatives, corner regularity or a separate strong operator domain.
 
-\sub{Checking the proof}
-In \texttt{CenterProof.lean}, the theorem \texttt{all\_degrees} proves the band estimate without a degree cap. Its extension to the completed space is \texttt{all\_functions}. The theorem \texttt{Robin.Poly.all136} verifies the rational moment records from the polynomial arrays. Neither a numerical table identity, a spectral enclosure, nor a band inequality is a hypothesis of the final result.
+\newpage
+\sub{Spectral identification}
+We take the physical min--max over mass-orthonormal frames. The normalized pullback $u\mapsto\sqrt{D}\,(u\circ J)$ preserves the mass and energy pairings in \eqref{forms}. The theorem \texttt{eigen\_eq} identifies every physical min--max value with the smooth Cartesian threshold in Proposition~\ref{smooth}. The theorem \texttt{weak\_iff} states that a nonzero weak solution exists exactly at the listed values. The theorem \texttt{exists\_modes} supplies the orthonormal modes and both expansions in \eqref{expansion}. In \texttt{MassBasis.lean}, \texttt{Modes.fourier} gives the norm-convergent expansion for every $L^2(T)$ function. The theorem \texttt{Robin.WeakModes.uniform} also proves the rescaled windows and the lower bound $161\alpha^2$ from the fifth index onwards throughout both boxes.
 
-The verification archive provides the sources, a build script, a manifest and audit logs. The final proof depends only on propositional extensionality, classical choice and quotient soundness. An additional replay checked the logical declarations against the external imports alone. Its log lists the compiler-generated implementation helpers omitted by the replay procedure. The scripts for discovering and checking numerical witnesses are independent of the Lean build. The printed estimates and the numerical appendix in the \TeX{} source also allow verification by direct rational polynomial arithmetic.
+\sub{Reproducibility}
+The separate verification package \texttt{robin-triangle-isospectrality} contains the proof sources and the checking scripts. The SHA-256 digest of the proof-source manifest, generated by running \texttt{sha256sum Lean/*.lean} in the C locale, begins with \texttt{55e50fc13c482bfb1e0aec3e}. The file \texttt{CheckPhysical.lean} checks the statements, the physical area, the edge speeds and the axiom dependencies of 25 declarations.
+
+The build checked all 125 proof modules with warnings treated as errors. The kernel replay read 3,558 distinct project declarations and found no project axioms. It omitted 11 compiler-generated implementation helpers and confirmed 47 named results. The final theorem uses only propositional extensionality, classical choice and quotient soundness. Replay uses the same Lean kernel and takes the external imports as given.
+
+The theorem \texttt{Robin.Section.all\_degrees} proves the band estimate without a degree cap. The theorem \texttt{Robin.Poly.all136} checks the rational moment identities from the arrays. The discovery programs and the separate rational checker play no role in the Lean proof.
 
 \paragraph{Disclosure.}
-OpenAI's ChatGPT and Codex were used extensively for mathematical exploration, proof development, certificate calculations, Lean programming, testing and preparation of the manuscript. The formal verification concerns the precise variational statements above. No independent peer review or claim of historical priority is implied.
+OpenAI's ChatGPT and Codex were used extensively for mathematical exploration, proof development, certificate calculations, Lean programming, testing and preparation of the manuscript. These checks concern the stated formal results. They establish neither peer review nor historical priority.
 
 \begin{thebibliography}{9}
 \small
